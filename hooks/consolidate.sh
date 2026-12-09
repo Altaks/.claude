@@ -84,11 +84,14 @@ reason = (
     "Before ending, consolidate what it TAUGHT that a future session could not re-derive. "
     "First judge scope: if little durable was learned, say so briefly and stop. Otherwise: "
     "(1) harvest durable rules, preferences, conventions and decisions from the whole discussion "
-    "(not a transcript); (2) route each to its single home: project behaviour/rules/habits to "
+    "(not a transcript); (2) route each to its single home: a mistake a pattern, type, test or hook can "
+    "detect becomes that check (failure message naming the fix, proven red on a planted violation), never "
+    "prose; project behaviour/rules/habits to "
     "CLAUDE.md/AGENTS.md, facts/architecture/decisions to README.md/docs/ADR, personal cross-project "
     "preferences to the memory system, a standard's rule to references/; (3) read the target before "
     "writing, update the entry that already owns the topic (no duplicates, no invented rules, no em dash); "
-    "(4) report a one-line ledger per file touched. Do not commit or push unless asked. "
+    "(4) delete the CLAUDE.md line or memory a new check now holds, and notes that no longer change how a "
+    "session acts; (5) report a one-line ledger per file touched. Do not commit or push unless asked. "
     "This reminder fires once per session."
 )
 print(json.dumps({"decision": "block", "reason": reason}))

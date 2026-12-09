@@ -271,6 +271,8 @@ everything else the whole discussion produced.
    conventions found in the codebase, decisions and their rationale, gotchas, recurring habits.
    Drop one-off task state and anything already written or obvious from the code and git history.
 2. **Route each item to its single home (P7, single source of truth).**
+   - A mistake a pattern, a type, a test or a hook can detect → that check, as in `## When corrected`
+     step 2; no prose line beside it.
    - Project behaviour, rules, habits, conventions → the project's `CLAUDE.md` / `AGENTS.md`.
    - Project facts, setup, architecture, a decision worth its reasoning → `README.md`, `docs/`, an ADR.
    - Your own cross-project working preference → the memory system.
@@ -278,7 +280,10 @@ everything else the whole discussion produced.
 3. **Read the target before writing.** Update the entry that already covers it; never add a parallel
    note beside one that owns the topic (P4). Keep the file's own structure, style and wording.
    Factual, not speculative; relative dates made absolute; no invented rule; no em dash.
-4. **Report the ledger**: one line per file touched (what, where), plus anything you were unsure
+4. **Prune what a check now holds.** Delete the `CLAUDE.md` line or memory entry that a check added
+   this session enforces, and any note that no longer changes how a session acts (a merged stack, a
+   closed campaign).
+5. **Report the ledger**: one line per file touched (what, where), plus anything you were unsure
    whether to record, for the user to confirm. Do not commit or push these unless asked.
 
 **Output**: the updated docs/memory, and the ledger of what was persisted and where.
@@ -288,8 +293,12 @@ everything else the whole discussion produced.
 A correction is a rule you did not have. Fixing the line is half the job.
 
 1. **Fix every occurrence** of the same mistake in the diff, not only the flagged one.
-2. **Persist the rule**: a memory entry, the project's `CLAUDE.md` / `AGENTS.md`, and the matching
-   reference here. This is an explicit standing request, in those words.
+2. **Persist the rule as a check when one can detect it** (an explicit standing request). Ask: can a
+   regex over the sources, a type, a test or a git hook catch the mistake? If yes, add it to the
+   project's convention test, lint config or hook, its failure message naming the fix; plant a
+   violation to see it go red; then delete the prose that stated the rule. If no check can hold it,
+   persist prose: the project's `CLAUDE.md` / `AGENTS.md`, a memory entry, and the matching reference
+   here.
 3. **Add it to `references/rationalizations.md`** when it came with an excuse.
 4. **Say what you persisted and where.**
 
