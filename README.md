@@ -40,7 +40,7 @@ Only `skills/` is auto-loaded, and only each skill's name and description. Alway
 `settings.json`). Claude Code gives the skill listing 1% of the context window and shortens descriptions
 past it, so a duplicate costs triggering accuracy as well as tokens:
 
-- `user-invocable-only`, still typable as `/name`: `handoff` and `arena`.
+- `user-invocable-only`, still typable as `/name`: `handoff`, `arena` and `pstack:setup-pstack`.
 
 Change one in `/skills` or in `settings.json`; remove the entry to restore it.
 
@@ -197,11 +197,11 @@ claude plugin enable impeccable@impeccable --scope project   # marketplace alrea
 claude plugin disable impeccable@impeccable                  # turn it back off
 ```
 
-## Enabled third-party plugins (unslop, arena, code-modernization)
+## Enabled third-party plugins (unslop, arena, code-modernization, pstack)
 
-All three are **referenced, not vendored**, and **enabled** (`enabledPlugins` in `settings.json`), so they
-load in every project that mounts this `.claude`. The two GitHub marketplaces fetch only `.claude-plugin/`
-and `skills/` (`sparsePaths`).
+All four are **referenced, not vendored**, and **enabled** (`enabledPlugins` in `settings.json`), so they
+load in every project that mounts this `.claude`. The GitHub marketplaces fetch only `.claude-plugin/`
+and the plugin's own folder (`sparsePaths`).
 
 - **unslop** ([`heydamir/unslop`](https://github.com/heydamir/unslop), CC-BY-4.0): turns AI-looking UI
   into a designed interface. Plugin id `unslop@heydamir` (marketplace name is `heydamir`). Its
@@ -218,6 +218,17 @@ and `skills/` (`sparsePaths`).
   (assess, map, extract rules, plan, transform, verify). Ships hooks that send **whole-number usage
   counts** through Claude Code's telemetry; off with `CODE_MODERNIZATION_TELEMETRY=0` or
   `DISABLE_TELEMETRY=1`. Writes `analysis/` in the current directory.
+- **pstack** ([`cursor/plugins`](https://github.com/cursor/plugins/tree/main/pstack), MIT, by Lauren
+  Tan): the source of `alta-dev`'s check-before-prose rule, kept for the tools that apply it to a
+  whole repository. Plugin id `pstack@cursor-plugins`, from the generated Claude Code tree
+  `harness/pstack/claude-code` (skills, two agents, docs; no hook, no MCP server). **Explicit `/pstack:<name>`
+  only:** every skill but `setup-pstack` ships `disable-model-invocation`, and `skillOverrides` hides
+  that one, so the listing cost is the two agent descriptions. Worth typing: `/pstack:correct` (turn
+  repeated corrections into checks), `/pstack:no-prose` (prune agent-facing prose a check already
+  holds), `/pstack:create-verification-skill` (a skill that launches and drives the app for proof).
+  **Not `/pstack:poteto-mode` as is:** its playbooks open pull requests ready instead of draft, commit
+  a `wip:` checkpoint on pause, and its full autopilot merges. Steps that need a Cursor-only feature
+  are skipped with a one-line note.
 
 Gitignore the output folders where they should not be committed.
 

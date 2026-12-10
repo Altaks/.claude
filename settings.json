@@ -45,16 +45,28 @@
           "skills"
         ]
       }
+    },
+    "cursor-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "cursor/plugins",
+        "sparsePaths": [
+          ".claude-plugin",
+          "harness/pstack/claude-code"
+        ]
+      }
     }
   },
   "enabledPlugins": {
     "unslop@heydamir": true,
     "arena-skill@arena-skill": true,
-    "code-modernization@claude-plugins-official": true
+    "code-modernization@claude-plugins-official": true,
+    "pstack@cursor-plugins": true
   },
   "skillOverrides": {
     "arena-skill:arena": "user-invocable-only",
-    "handoff": "user-invocable-only"
+    "handoff": "user-invocable-only",
+    "pstack:setup-pstack": "user-invocable-only"
   },
   "hooks": {
     "Stop": [
