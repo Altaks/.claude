@@ -11,7 +11,7 @@ because that is where most of them fire.
 
 | Excuse | Reality |
 |---|---|
-| "I'll assume the sensible default and note it." | Assuming is guessing. Ask; if unreachable, stop and return the question. |
+| "I'll assume the sensible default and note it." | On what the product does, assuming is guessing: ask; if unreachable, stop and return the question. On how it is built, decide and open the report with it. |
 | "I read the issue title, that is enough." | Read it, its comments, its links and the spec it cites. The doc-versus-code gap is often the bug. |
 | "Behaviour is obvious from the request." | Surface the silent side effects and confirm them. Obvious to you is a guess to them. |
 

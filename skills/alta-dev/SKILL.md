@@ -64,7 +64,7 @@ deep modules, ...): `references/principles.md`, opened at the principle you need
 
 | # | Principle | The tell |
 |---|---|---|
-| **P1** | **Never guess.** Any doubt about behaviour, edge case or intent is a question for the user, not a "reasonable default". | "I'll assume the sensible default and note it." |
+| **P1** | **Never guess the product, never stall on the build.** What the product does for its users (a rule, the edge case that wins, a limit, a wording, a screen) and any action that leaves the branch are questions for the user, not a "reasonable default". How it is built or represented (a name, a unit, a structure, which exemplar) is yours: nearest precedent, else the smallest option, and the report opens with the choice. | "I'll assume the behaviour and note it." / "Should I name it X or Y?" |
 | **P2** | **No wrapper, alias or passthrough.** A body that is one delegating call is deleted and the API called directly, everywhere. Test seams included: mock the real API. | `fun resolve(id) = Api.lookup(id)`, `manager.foo() = sub.foo()`, `setX(v) { x = v }`. |
 | **P3** | **Never complicate production code to make it testable.** Extract only when the split is cleaner on its own merit; otherwise cover it end to end and extend the *harness*. | An interface, flag or parameter whose only consumer is a test. |
 | **P4** | **Reuse before you write.** The constant, builder, util, mapper or injection pattern already exists. Find it. | A hand-rolled construction where a builder exists; a second date-to-timestamp mapper; a locally redeclared set. |
@@ -163,8 +163,9 @@ the revert-proof result. Skipped: grilling, the written spec, the templates, the
 5. **Anything new** (module, service, component, project): design its shape before its code via
    `roles/architecture.md` and its checklist. What it owns in one sentence, its contract, what it may
    import, how it fails, how the next variant is added.
-6. **Cannot reach the user** (you are a subagent): **STOP** and return the open questions as blocking
-   questions. No unconfirmed assumption survives into Phase 2. (P1)
+6. **Cannot reach the user** (you are a subagent, or they said they are away): a product question, or
+   an action that leaves the branch, **stops** the work that depends on it and goes back as a blocking
+   question. Build everything else. No unconfirmed product assumption survives into Phase 2. (P1)
 
 **Output**: a 3 to 6 line spec the user confirmed, the legal and normative regimes that apply
 (`roles/compliance-legal.md`, or "none" stated), the eco-design targets for a digital service
@@ -321,7 +322,7 @@ claiming anything is done.
 
 | Excuse | Reality |
 |---|---|
-| "I'll assume the sensible default and note it." | Assuming is guessing. Ask; if unreachable, stop and return the question. (P1) |
+| "I'll assume the sensible default and note it." | On what the product does, assuming is guessing: ask; if unreachable, stop and return the question. On how it is built, decide and open the report with it. (P1) |
 | "It is a tiny helper, it reads better." | "REMEMBER THAT I DON'T WANT THIS KIND OF SMALL HELPER FUNCTIONS SINCE THEY ONLY ALIAS ONE METHOD CALL." Delete it. (P2) |
 | "That method surely exists, the name is obvious." | Read the declaration. A plausible signature is fabricated until verified. |
 | "The E2E is green." | Green *because* of your change? Revert, watch it go red, restore. (P10) |
@@ -331,7 +332,7 @@ claiming anything is done.
 Only rules already broken in practice (each backed by `references/rationalizations.md` or a house
 rule); every other rule lives in its phase.
 
-- "I'll just assume", or "the conservative reading is".
+- "I'll just assume", or "the conservative reading is", about what the product does.
 - Starting to write before knowing whether the gate and the suite can run here.
 - Working from the issue title without its comments, its links and the spec it cites.
 - Using a symbol, flag or config key whose declaration you have not read.
