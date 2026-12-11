@@ -8,7 +8,7 @@ examples are illustrative.
 
 ## Contents
 
-- P1. Never guess
+- P1. Never guess the product, never stall on the build
 - P2. No wrapper, no alias, no passthrough
 - P3. Never complicate production code to make it testable
 - P4. Reuse before you write
@@ -20,13 +20,22 @@ examples are illustrative.
 - P10. Nothing is done until it is proven
 - The canon (shared vocabulary)
 
-## P1. Never guess
+## P1. Never guess the product, never stall on the build
 
-Any doubt about what to build, how it should behave, or which edge case wins is a question for the
-user. A "reasonable default" chosen without confirmation is a guess.
+Two kinds of doubt, told apart by what a wrong answer costs.
 
-**Fix.** Interactive: ask and wait. Subagent with no user access: STOP and return the open questions as
-blocking questions. Never pick a conservative reading and proceed.
+**Ask.** What the product does for its users: a rule, the edge case that wins, a limit, a wording, a
+screen. And any action that leaves the branch: a push to a shared branch, a merge, a release or
+deploy, a migration on shared data, a deletion, a message or a ticket sent to a person. A "reasonable
+default" chosen here without confirmation is a guess. Interactive: ask and wait. No user in reach (a
+subagent, or they said they are away): stop the work that depends on the answer, return it as a
+blocking question, and build the rest. Never pick a conservative reading and proceed.
+
+**Decide.** How it is built or represented: a name, a unit, a structure, a file layout, which exemplar
+to follow. One later commit undoes a wrong pick, so asking costs more than deciding. Take what the
+nearest precedent supports, else the smallest option; a fork that running something settles gets a
+prototype, not a question. Open the report with each such choice and the alternative left behind, so
+one word overturns it. A choice buried in the diff is still a guess.
 
 **Surface what the request hides.** Silent side effects (deleting the block instead of cancelling the
 drop also kills the XP and changes the break feel; soft-deleting instead of deleting changes every

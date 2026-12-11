@@ -16,7 +16,8 @@ Turning a request into something buildable. This is Phase 1 of the loop, written
 
 Never guess (P1). Interview until both sides share one picture, one question at a time, recommending
 an answer for each, and exploring the codebase to answer anything you can rather than asking it. Every
-branch of the decision tree gets resolved before implementation starts.
+branch of the decision tree gets resolved before implementation starts. Grill the product, never the
+build: how it is built or represented is decided and reported, not asked.
 
 Ask about the things a feature request always hides:
 
