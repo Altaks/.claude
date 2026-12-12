@@ -153,6 +153,32 @@ markers above, which carry the same structure.
 Write the reproducing test first and watch it fail. Fix. Watch it pass. Keep it, labelled with the
 issue or PR number so a future failure points straight back at its context.
 
+**Then ask whether the rule the bug broke holds over a domain.** The reported case is one input; the
+rule (a wrapped line never splits a number, a cut line never exceeds its width, a preset restores every
+setting, a lake never overflows its rim) usually holds for every number, width, document, grid, seed or
+sequence of operations. When it does, the fix also lands with a **property** over that domain, and the
+example test stays as its label. Run over the fixes of one repository, properties found two bugs the fixes
+had left: the same rule, broken by an input the reported case did not reach.
+
+- **Use the language's own library inside the existing runner**: kotest-property's `checkAll` in a JUnit
+  test, proptest, Hypothesis, fast-check. A second test engine bypasses the fixtures and conventions the
+  suite already has.
+- **Assert the rule, never a copy of the implementation.** A simpler model is a fair oracle for a
+  relational rule; a stateful class is driven by a generated sequence of operations checked against a
+  small model after each step.
+- **Seen red on the bug, or it holds nothing.** Revert the fix, or when the code has moved, put the
+  pre-fix behaviour back by hand (the guard the fix added, removed; the old formula, back), never an
+  arbitrary sabotage any test would catch. A property often stays green on the bug because its generator
+  rarely reaches the failing input: bias the generator toward the counterexample (denser codes, the
+  boundary values, the shape the bug report names) before concluding it does not bite. One that still
+  does not bite is deleted, not kept.
+- **Cheap and reproducible**: mocks and fixtures built once outside the loop, a few hundred cases under
+  about two seconds, the seed printed on failure. A rule held as a share (a few pairs in a hundred
+  thousand) is calibrated on samples, so it draws from a fixed seed; a fresh unlucky seed would turn it
+  red with no regression. A zero-tolerance rule draws fresh seeds.
+- **Not every bug has a domain.** Event order, threads, packets, a client's rendering, wording and one-off
+  cases keep their example test. A bug a source pattern can catch becomes a lint or convention rule.
+
 ## Coverage
 
 Coverage is a diagnostic, not a target. Generate the report and read it to find the paths nobody

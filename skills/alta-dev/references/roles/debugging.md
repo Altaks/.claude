@@ -106,6 +106,8 @@ bug gets reported again next month.
 
 - The failing test from step 1 stays, labelled with the issue or PR number.
 - Prove it bites: revert the fix, watch it go red, restore (P10).
+- When the rule the bug broke holds over a domain of inputs, a property over that domain lands with the
+  fix, seen red on the bug too (`testing.md`, "A bug is a missing test").
 - The PR explains the **cause**, not only the change.
 - If the bug was possible because of a missing invariant, a missing type or a missing test layer, say
   so: that is the finding worth more than the fix.

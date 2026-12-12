@@ -357,6 +357,7 @@ rule); every other rule lives in its phase.
 - Fixing an incidental, out-of-scope bug inline instead of filing it.
 - Ending a session without consolidating what it taught (Phase 6 skipped).
 - Claiming done without having watched the test go red with the change reverted.
+- Pinning a fixed bug by its one reported case when the rule it broke holds over a domain of inputs.
 - An em dash (U+2014) anywhere: code, comments, docs, commits, PR bodies, chat replies.
 - A commit or PR body attributing work to an AI.
 
