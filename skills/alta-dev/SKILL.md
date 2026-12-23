@@ -77,7 +77,7 @@ deep modules, ...): `references/principles.md`, opened at the principle you need
 
 ## Never fabricate
 
-You are generating this code, so this is your most likely failure, and it is a **blocking** review
+Code written from memory can name things that do not exist. A fabricated symbol is a **blocking** review
 category.
 
 **Verify the symbol before you use it**: the actual declaration, signature, parameter order, config

@@ -26,11 +26,11 @@ refactor.
 
 ## Principles
 
-**Respond in French.** Code and identifiers stay in English (the norm); write
-`@DisplayName`, test-case names (`it(...)`), comments, and explanations in French.
+**Respond in French.** Code and identifiers stay in English. Test names, `it(...)`
+titles and comments follow the language of the tests already in the repository.
 
 **Reference the PR/issue in the label when one exists.** When a test comes from a
-bug fix or a tracked feature, put its number in the `@DisplayName` / `it(...)`
+bug fix or a tracked feature, put its number in the test name or the `it(...)` title
 (e.g. `#1234`). A failing test then points straight back to its context, and the
 regression files stay traceable across refactors.
 
@@ -41,18 +41,16 @@ test what you *assume*, you test what is *intended*. Concretely, **every leaf of
 the grilled decision tree becomes a test.** That is also what makes the suite
 exhaustive without guessing.
 
-**Exhaustiveness, zero dodging: the cardinal principle.**
+**Cover every scenario.**
 - **One test per possible scenario.** Enumerate *every* case (every branch coming
   out of `grill-me`) and write a test for each. No "representative" sample, no
   "the other cases are similar", no shortcut.
-- **Test the functionality EXPLICITLY.** Verify the real behaviour, not a
+- **Test the functionality itself.** Verify the real behaviour, not a
   convenient proxy. No weak assertion that pretends to cover, no test that
   sidesteps the hard part. If a behaviour is painful to verify, verify it anyway,
   directly.
-- **The duration of an E2E test NEVER factors into the decision to write a
-  test.** A behaviour that is expensive to validate gets validated anyway.
-  Coverage is not sacrificed for speed. An E2E test may legitimately be long: you
-  write it.
+- **An E2E test's duration is not a reason to skip it.** A behaviour that is
+  expensive to validate still gets its test, even a long one.
 
 **Every path, not just the happy path.** Asserting that a power *works* is only
 half the test. For each ability, also assert the paths where it must NOT work, or
@@ -86,8 +84,9 @@ no server needed. Anything that needs the server or a player's real behaviour go
 to E2E.
 
 **Determinism.** Randomness and time make plugin tests flaky.
-- Unit: a seeded `Random`; an injected clock / tick counter (mocked with Mockito)
-  rather than `System.currentTimeMillis()`.
+- Unit: a seeded `Random`; production code reads `Instant.now()` and the test stubs it
+  (`mockStatic(Instant::class.java, CALLS_REAL_METHODS)`), with no clock parameter
+  added for the test's sake.
 - E2E: a **deterministic way to assign roles** (debug command / test mode) so you
   can test *each role explicitly* without depending on the random distribution;
   and **explicit waits** (wait for a given message / state change) rather than
