@@ -40,4 +40,6 @@ Editing a mod (`plugins/model-gatekeeper`): see `plugins/CLAUDE.md`.
 
 ## Commits
 
-- Small, scoped, Conventional Commits. Commit and push only when the user asks.
+- Small, scoped, Conventional Commits. On a feature branch, commit, push and open a draft PR without
+  asking (the user's standing go of 2026-12-09). A push to `main`, marking a PR ready, a merge, a release
+  and any force-push wait for the user.
