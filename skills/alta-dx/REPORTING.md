@@ -51,12 +51,13 @@ The "before / after" code pair is the heart of a finding. A reader must see, in 
 
 Ask first. Present the list of findings as a numbered menu with severity and cost, and let the user strike the ones they do not want on the tracker. Never file 40 auto-generated issues unprompted.
 
-Then, per retained finding, run `scripts/file-finding.sh` from the repo root. It creates the issue, adds it to the `Minecraft・UHC GDK` Project v2 board (owner `Noradrenalin-Developement`, project number 2) and sets Status, Priority and Size.
+Then, per retained finding, run `scripts/file-finding.sh` from the repo root. It creates the issue, gives it its milestone (required: every issue has exactly one) and its assignee, adds it to the Project v2 board (owner `Noradrenalin-Software`, project number 2) and sets Status, Priority and Size.
 
 ```bash
 scripts/file-finding.sh \
   --title "Resolution de cible: un type d'argument actif, au lieu de 28 Bukkit.getPlayerExact" \
   --body-file /tmp/.../finding-1.md \
+  --milestone "<the milestone of the domain>" \
   --labels "gdk,refactor,enhancement" \
   --priority "❗・Must be done" \
   --size "👍・Normal"

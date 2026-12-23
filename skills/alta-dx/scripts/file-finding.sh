@@ -5,22 +5,24 @@
 #
 #   scripts/file-finding.sh --check
 #   scripts/file-finding.sh --title "..." --body-file f.md \
-#       --labels "gdk,refactor" --priority "❗・Must be done" --size "👍・Normal"
+#       --milestone "..." --labels "gdk,refactor" --priority "❗・Must be done" --size "👍・Normal"
 #
 # --priority and --size are optional (a BASSE finding leaves Priority unset).
 # --status defaults to "🧩・Todo".
 set -euo pipefail
 
-OWNER="Noradrenalin-Developement"
+OWNER="Noradrenalin-Software"
 PROJECT_NUMBER=2
+ASSIGNEE="Altaks"
 
-TITLE="" BODY_FILE="" LABELS="" PRIORITY="" SIZE="" STATUS="🧩・Todo" CHECK=0 DRY=0
+TITLE="" BODY_FILE="" MILESTONE="" LABELS="" PRIORITY="" SIZE="" STATUS="🧩・Todo" CHECK=0 DRY=0
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --check)     CHECK=1; shift ;;
     --dry-run)   DRY=1; shift ;;
     --title)     TITLE="$2"; shift 2 ;;
     --body-file) BODY_FILE="$2"; shift 2 ;;
+    --milestone) MILESTONE="$2"; shift 2 ;;
     --labels)    LABELS="$2"; shift 2 ;;
     --priority)  PRIORITY="$2"; shift 2 ;;
     --size)      SIZE="$2"; shift 2 ;;
@@ -63,9 +65,10 @@ if [[ $CHECK -eq 1 ]]; then
   exit 0
 fi
 
-[[ -n "$TITLE" && -n "$BODY_FILE" ]] || { echo "--title and --body-file are required" >&2; exit 2; }
+[[ -n "$TITLE" && -n "$BODY_FILE" && -n "$MILESTONE" ]] || { echo "--title, --body-file and --milestone are required" >&2; exit 2; }
 [[ -f "$BODY_FILE" ]] || { echo "body file not found: $BODY_FILE" >&2; exit 1; }
-grep -qP '\x{2014}' "$BODY_FILE" && { echo "!! em dash (U+2014) dans le corps de l'issue : interdit par le repo" >&2; exit 1; }
+# BSD grep has no -P: the character is given as its UTF-8 bytes.
+grep -q "$(printf '\342\200\224')" "$BODY_FILE" && { echo "!! em dash (U+2014) dans le corps de l'issue : interdit par le repo" >&2; exit 1; }
 
 STATUS_FIELD=$(field_id "Status");   STATUS_OPT=$(require_option "Status" "$STATUS")
 [[ -n "$PRIORITY" ]] && { PRIORITY_FIELD=$(field_id "Priority"); PRIORITY_OPT=$(require_option "Priority" "$PRIORITY"); }
@@ -73,6 +76,7 @@ STATUS_FIELD=$(field_id "Status");   STATUS_OPT=$(require_option "Status" "$STAT
 
 if [[ $DRY -eq 1 ]]; then
   echo "[dry-run] issue: $TITLE"
+  echo "[dry-run] milestone: $MILESTONE | assignee: $ASSIGNEE"
   echo "[dry-run] labels: ${LABELS:-none} | status: $STATUS | priority: ${PRIORITY:-unset} | size: ${SIZE:-unset}"
   exit 0
 fi
@@ -80,7 +84,7 @@ fi
 LABEL_ARGS=()
 [[ -n "$LABELS" ]] && while IFS= read -r l; do LABEL_ARGS+=(--label "$l"); done < <(tr ',' '\n' <<<"$LABELS")
 
-URL=$(gh issue create --title "$TITLE" --body-file "$BODY_FILE" "${LABEL_ARGS[@]}")
+URL=$(gh issue create --title "$TITLE" --body-file "$BODY_FILE" --milestone "$MILESTONE" --assignee "$ASSIGNEE" "${LABEL_ARGS[@]}")
 echo "issue  : $URL"
 
 ITEM_ID=$(gh project item-add "$PROJECT_NUMBER" --owner "$OWNER" --url "$URL" --format json | jq -r '.id')

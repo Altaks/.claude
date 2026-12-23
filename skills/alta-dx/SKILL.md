@@ -12,7 +12,7 @@ description: >-
 
 The GDK is a framework, not a library of helpers. Its promise: **a game-mode developer declares, and never invents.** They declare a role, a camp, a victory condition, an effect that bears on a role or a team, a condition under which it applies, the game itself. Everything else is the framework's job.
 
-Judge every line of a consumer module (`consumers/LoupGarouUHC`, `SlaveMarketUHC`, `MysteryTeamUHC`) against that promise. Three questions, in order:
+Judge every line of a consumer module (any module under `consumers/`) against that promise. Three questions, in order:
 
 1. **Did the consumer have to invent a concept the GDK should own?** A bespoke victory resolver, a hand-rolled targeting helper, a private announcement formatter, a module-local symbol builder. If a second game mode would need the same thing, it belongs in the GDK.
 2. **Did the consumer have to escape the framework to get something done?** A raw `Bukkit.*` call, a hand-registered listener, a `BukkitRunnable` scheduled around `gdkScheduler`, an event fired by hand. Every escape hatch is a hole in the declarative surface, and it is load-bearing evidence: the developer did not take it for fun, they took it because nothing declarative was on offer.
@@ -36,7 +36,7 @@ So for each notion the GDK owns (an effect, a victory condition, a role, a camp,
 
 1. **Scope it.** Whole boundary, one subsystem (effects, victory, commands, announcements, day/night), or one consumer module? Ask if unclear; do not audit 70 role files when the user meant the effects API.
 2. **Census the escape hatches.** Run `scripts/sweep.sh` (from the repo root). It counts raw `Bukkit.*` reach-throughs, hand-rolled schedulers, hand-fired events, `@EventHandler` clusters and repeated code shapes across the consumer modules. Numbers, not vibes: a shape repeated in 22 role files is a stronger finding than a smell you disliked.
-3. **Read the frontier.** The GDK side: `module/UHCGameModule.kt`, `module/role/UHCGameRole.kt`, `UHCGameTeam.kt`, `module/GDKGameContext.kt`, `attributes/GDKPlayerAttributeManager.kt`, `command/`. The consumer side: what the modules actually do with it.
+3. **Read the frontier.** The GDK side: `module/UHCGameModule.kt`, `module/role/UHCGameRole.kt`, `module/team/UHCGameTeam.kt`, `module/GDKGameContext.kt`, `player/attributes/GDKPlayerAttributeManager.kt`, `triggers/command/`. The consumer side: what the modules actually do with it.
 4. **Grid every notion in scope.** For each one, which axes can the API express, which does it refuse? An escape hatch in the census is usually the symptom; the unexpressible axis is the disease. Chase the symptom back to the notion.
 5. **Turn each hit into a finding**, using the catalogue in [HEURISTICS.md](HEURISTICS.md). A finding is not "this is ugly": it names the friction, the evidence (`file:line`, and how many sites), the axis the framework cannot express, the declarative API that should replace it, and what it costs to build.
 6. **Interrogate the user on the incomplete notions** before writing the target API. What must the concept be able to say? Which variants do you intend to support? One question at a time, each with a recommendation. Their answers are what makes a proposed API right rather than merely plausible.
@@ -57,4 +57,4 @@ So for each notion the GDK owns (an effect, a victory condition, a role, a camp,
 
 ## Output
 
-`AUDIT-DX.md` at the repo root, in French, one section per finding, severity-graded (HAUTE / MOYENNE / BASSE) like the game-mode audits in `audits/`. Then, on the user's green light only, one GitHub issue per retained finding via `scripts/file-finding.sh`, which opens the issue, puts it on the `Minecraft・UHC GDK` Project v2 board and sets its Priority, Size and Status fields. See [REPORTING.md](REPORTING.md) for the format, the label map and the severity-to-field mapping.
+`AUDIT-DX.md` at the repo root, in French, one section per finding, severity-graded (HAUTE / MOYENNE / BASSE) like the game-mode audits in `audits/`. Then, on the user's green light only, one GitHub issue per retained finding via `scripts/file-finding.sh`, which opens the issue under its milestone, assigns it, puts it on the Project v2 board and sets its Priority, Size and Status fields. See [REPORTING.md](REPORTING.md) for the format, the label map and the severity-to-field mapping.

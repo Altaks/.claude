@@ -17,7 +17,11 @@ for arg in "$@"; do
     *) MODULES+=("consumers/$arg") ;;
   esac
 done
-[[ ${#MODULES[@]} -eq 0 ]] && MODULES=(examples)
+[[ ${#MODULES[@]} -eq 0 ]] && MODULES=(consumers)
+# The searches below silence rg, so a folder that moved would read as zero hits.
+for module in "${MODULES[@]}"; do
+  [[ -d "$module" ]] || { echo "no such folder: $module" >&2; exit 1; }
+done
 
 command -v rg >/dev/null || { echo "ripgrep (rg) is required" >&2; exit 1; }
 
